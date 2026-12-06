@@ -8,6 +8,15 @@ A responsive expense and borrowed-money tracker built with plain HTML, CSS and J
 
 The hosted app starts with an empty workspace. Each visitor creates their own admin PIN and adds their own members and records.
 
+## Install on your phone
+
+Duewise is an installable Progressive Web App (PWA), so no app-store download is needed.
+
+- **Android:** open the hosted link in Chrome, then choose **Install app** or **Add to Home screen** from the browser menu.
+- **iPhone:** open the hosted link in Safari, tap **Share**, then choose **Add to Home Screen**.
+- Open Duewise online once before using it offline. The service worker caches only the public application shell; your financial records remain in local browser storage and are never copied into the cache.
+- Home-screen installation opens the app in standalone mode with Duewise icons and phone safe-area support. Notifications still require permission and the app to be open.
+
 ## Run locally
 
 From this directory:

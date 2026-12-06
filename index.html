@@ -2,11 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Duewise keeps borrowed money, expenses and repayment reminders in one calm, private workspace.">
-  <meta name="theme-color" content="#175944">
+  <meta name="theme-color" content="#103e31">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Duewise">
   <title>Duewise — Money, made clear</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -151,5 +157,14 @@
   <dialog class="modal confirm-modal" id="confirm-modal" aria-labelledby="confirm-title"><div><span class="modal-symbol warning"><svg class="icon"><use href="#i-info"/></svg></span><h2 id="confirm-title">Are you sure?</h2><p class="modal-description" id="confirm-copy"></p><div class="modal-actions"><button class="button button-secondary" data-close="confirm-modal">Cancel</button><button class="button button-danger" id="confirm-action">Confirm</button></div></div></dialog>
 
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+          // The online app still works if offline support is unavailable.
+        });
+      });
+    }
+  </script>
 </body>
 </html>

@@ -146,6 +146,33 @@ test('user-provided markup is escaped before HTML rendering', () => {
   assert.equal(app.escapeHTML('<img src=x onerror="alert(1)"> & \''), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;');
 });
 
+test('PWA manifest, icons and service worker provide an installable offline shell', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.short_name, 'Duewise');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.display, 'standalone');
+  const sizes = new Set(manifest.icons.map(icon => icon.sizes));
+  assert.ok(sizes.has('192x192'));
+  assert.ok(sizes.has('512x512'));
+  assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable'));
+  for (const [file, width] of [['assets/icon-192.png', 192], ['assets/icon-512.png', 512]]) {
+    const png = fs.readFileSync(path.join(__dirname, file));
+    assert.equal(png.toString('ascii', 1, 4), 'PNG');
+    assert.equal(png.readUInt32BE(16), width);
+    assert.equal(png.readUInt32BE(20), width);
+  }
+  const worker = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+  assert.ok(worker.includes('self.registration.scope'));
+  assert.ok(worker.includes("request.mode === 'navigate'"));
+  assert.ok(worker.includes('duewise-shell-'));
+  assert.ok(!worker.includes('localStorage'));
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.ok(html.includes('rel="manifest"'));
+  assert.ok(html.includes('rel="apple-touch-icon"'));
+  assert.ok(html.includes("serviceWorker.register('./sw.js'"));
+});
+
 test('application source contains no seeded people or preset admin PIN', () => {
   const source = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
