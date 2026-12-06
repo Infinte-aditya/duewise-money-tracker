@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Duewise keeps borrowed money, expenses and repayment reminders in one calm, private workspace.">
+  <meta name="theme-color" content="#175944">
+  <title>Duewise — Money, made clear</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-loan" viewBox="0 0 24 24"><path d="M4 7h13a3 3 0 0 1 3 3v8H6a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2h11"/><path d="M15 11h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></symbol>
+    <symbol id="i-expense" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"/><path d="M9 7h6M9 11h6M9 15h3"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21h-4v-.08a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3v-4h.08a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3h4v.08a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.16.6.7 1 1.3 1H21v4h-.08a1.7 1.7 0 0 0-1.52 1Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#overview" data-view="overview" aria-label="Duewise overview">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>duewise<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">PERSONAL WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="overview" aria-current="page"><svg class="icon"><use href="#i-overview"/></svg><span>Overview</span></button>
+        <button class="nav-item" data-view="loans"><svg class="icon"><use href="#i-loan"/></svg><span>Borrowed money</span><span class="nav-count" id="loan-nav-count">0</span></button>
+        <button class="nav-item" data-view="expenses"><svg class="icon"><use href="#i-expense"/></svg><span>Expenses</span></button>
+        <button class="nav-item" data-view="people"><svg class="icon"><use href="#i-people"/></svg><span>People</span></button>
+        <button class="nav-item" data-view="reminders"><svg class="icon"><use href="#i-bell"/></svg><span>Reminders</span><span class="nav-dot" id="reminder-nav-dot" hidden></span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-note"><svg class="icon"><use href="#i-shield"/></svg><div><strong>Private by default</strong><span>Your records stay on this device.</span></div></div>
+      <div class="admin-card">
+        <div class="admin-card-top"><span class="role-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div><strong id="sidebar-role-title">Viewer mode</strong><span id="sidebar-role-copy">Unlock to manage records</span></div></div>
+        <button class="button button-light button-full" id="sidebar-role-button"><span>Unlock admin</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="sidebar-footer">DUEWISE <span>•</span> SIMPLE MONEY TRACKING</div>
+    </aside>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="mobile-brand brand" href="#overview" data-view="overview"><span class="brand-mark"><span></span><span></span><span></span></span><span>duewise<span class="brand-dot">.</span></span></a>
+        <div class="topbar-context"><span class="status-dot"></span><span>Local workspace</span><span class="topbar-divider"></span><span id="topbar-date"></span></div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" id="notification-button" aria-label="Enable browser notifications" title="Browser notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notification-indicator" id="notification-indicator"></span></button>
+          <button class="role-button" id="role-button" aria-label="Admin access and settings"><span class="role-avatar" id="role-avatar">V</span><span class="role-button-copy"><strong id="role-label">Viewer</strong><small id="role-caption">Read only</small></span><svg class="icon"><use href="#i-lock"/></svg></button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="page-heading">
+          <div><p class="eyebrow" id="page-eyebrow">YOUR FINANCIAL OVERVIEW</p><h1 id="page-title">Good morning.</h1><p id="page-subtitle">Here’s what’s happening with your money today.</p></div>
+          <div class="heading-actions">
+            <button class="button button-secondary" data-action="add-expense" aria-label="Add expense"><svg class="icon"><use href="#i-plus"/></svg><span>Add expense</span></button>
+            <button class="button button-primary" data-action="add-loan"><svg class="icon"><use href="#i-plus"/></svg><span>Add borrowed money</span></button>
+          </div>
+        </section>
+
+
+        <section class="view active" id="view-overview" aria-labelledby="page-title">
+          <div class="metrics-grid">
+            <article class="metric-card metric-primary"><div class="metric-top"><span>Total outstanding</span><span class="metric-icon"><svg class="icon"><use href="#i-loan"/></svg></span></div><strong class="metric-value" id="metric-outstanding">₹0</strong><div class="metric-foot"><span id="metric-active-loans">0 active loans</span><button data-view="loans">View ledger <svg class="icon"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Needs attention</span><span class="metric-icon soft-coral"><svg class="icon"><use href="#i-bell"/></svg></span></div><strong class="metric-value" id="metric-due">₹0</strong><div class="metric-foot"><span class="text-coral" id="metric-overdue">No overdue payments</span><span class="metric-badge" id="metric-due-count">0 due</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Spent this month</span><span class="metric-icon soft-amber"><svg class="icon"><use href="#i-expense"/></svg></span></div><strong class="metric-value" id="metric-expenses">₹0</strong><div class="metric-foot"><span id="metric-expense-count">0 expenses</span><button data-view="expenses">View expenses <svg class="icon"><use href="#i-arrow"/></svg></button></div></article>
+            <article class="metric-card"><div class="metric-top"><span>People in your circle</span><span class="metric-icon soft-green"><svg class="icon"><use href="#i-people"/></svg></span></div><strong class="metric-value" id="metric-people">0</strong><div class="metric-foot"><span id="metric-member-copy">No members yet</span><button data-view="people">View people <svg class="icon"><use href="#i-arrow"/></svg></button></div></article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel ledger-panel"><div class="panel-header"><div><h2>Recent borrowed money</h2><p>Keep an eye on what’s owed to you.</p></div><button class="text-button" data-view="loans">View all <svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="table-wrap"><table class="data-table overview-table"><thead><tr><th>Person</th><th>Due date</th><th>Status</th><th class="align-right">Amount</th></tr></thead><tbody id="recent-loans-body"></tbody></table></div></section>
+            <section class="panel spending-panel"><div class="panel-header"><div><h2>Spending snapshot</h2><p id="spending-month-label">This month by category</p></div><span class="small-chip">Expenses</span></div><div class="spending-content"><div class="donut" id="expense-donut"><div><strong id="donut-total">₹0</strong><span>Total spent</span></div></div><div class="category-legend" id="category-legend"></div></div></section>
+          </div>
+
+          <div class="overview-grid lower-grid">
+            <section class="panel"><div class="panel-header"><div><h2>Upcoming repayments</h2><p>A gentle nudge before the due date.</p></div><button class="text-button" data-view="reminders">All reminders <svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="compact-reminders" id="overview-reminders"></div></section>
+            <section class="panel"><div class="panel-header"><div><h2>Recent activity</h2><p>Your latest updates, all in one place.</p></div></div><div class="activity-list" id="activity-list"></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-loans" hidden>
+          <div class="view-summary"><div><span class="summary-label">Outstanding across <span id="loans-summary-count">0</span> active loans</span><strong id="loans-summary-total">₹0</strong></div><div class="summary-side"><span>Settled all time</span><strong id="loans-settled-total">₹0</strong></div></div>
+          <section class="panel"><div class="toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="loan-search" placeholder="Search by person or note…" aria-label="Search borrowed money"></label><div class="filter-chips" id="loan-filters" aria-label="Filter by status"><button class="active" data-filter="all">All</button><button data-filter="overdue">Overdue</button><button data-filter="dueSoon">Due soon</button><button data-filter="upcoming">Upcoming</button><button data-filter="settled">Settled</button></div></div><div class="table-wrap"><table class="data-table full-table"><thead><tr><th>Person</th><th>Borrowed on</th><th>Due date</th><th>Status</th><th class="align-right">Amount</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="loans-table-body"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-expenses" hidden>
+          <div class="view-summary expense-summary"><div><span class="summary-label" id="expense-summary-label">Spent this month</span><strong id="expense-summary-total">₹0</strong></div><div class="summary-side"><span>All-time expenses</span><strong id="expense-all-total">₹0</strong></div></div>
+          <section class="panel"><div class="toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="expense-search" placeholder="Search expenses…" aria-label="Search expenses"></label><label class="select-field"><span class="sr-only">Filter expense category</span><select id="expense-category-filter"><option value="all">All categories</option></select></label></div><div class="table-wrap"><table class="data-table full-table"><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="align-right">Amount</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="expenses-table-body"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-people" hidden>
+          <div class="section-intro"><div><h2>Your people, organised.</h2><p>Keep contact details beside every borrowed-money record.</p></div><button class="button button-secondary" data-action="add-member"><svg class="icon"><use href="#i-plus"/></svg>Add member</button></div><div class="people-grid" id="people-grid"></div>
+        </section>
+
+        <section class="view" id="view-reminders" hidden>
+          <section class="notification-callout"><span class="callout-icon"><svg class="icon"><use href="#i-bell"/></svg></span><div><h2>Never miss a payback day.</h2><p id="notification-copy">Turn on browser notifications to receive a due-date alert while Duewise is open.</p><small>In-app reminders are always available. Browser alerts need permission and do not run when this app is closed.</small></div><button class="button button-light" id="enable-reminders">Enable notifications</button></section>
+          <div class="reminder-section-heading"><div><h2>Repayment reminders</h2><p>Overdue and upcoming payments, sorted by due date.</p></div><span class="small-chip" id="reminder-count">0 need attention</span></div><div class="reminders-list" id="reminders-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="overview"><svg class="icon"><use href="#i-overview"/></svg><span>Home</span></button><button data-view="loans"><svg class="icon"><use href="#i-loan"/></svg><span>Borrowed</span></button><button class="mobile-add" data-action="add-loan" aria-label="Add borrowed money"><svg class="icon"><use href="#i-plus"/></svg></button><button data-view="expenses"><svg class="icon"><use href="#i-expense"/></svg><span>Expenses</span></button><button data-view="people"><svg class="icon"><use href="#i-people"/></svg><span>People</span></button></nav>
+
+  <dialog class="modal" id="admin-modal" aria-labelledby="admin-modal-title">
+    <form id="admin-form">
+      <button type="button" class="modal-close" data-close="admin-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+      <span class="modal-symbol"><svg class="icon"><use href="#i-lock"/></svg></span>
+      <p class="eyebrow">ADMIN ACCESS</p>
+      <h2 id="admin-modal-title">Set up your workspace</h2>
+      <p class="modal-description" id="admin-modal-description">Create a private admin PIN before adding people or money records.</p>
+      <label class="field"><span id="admin-pin-label">Create admin PIN</span><input type="password" id="admin-pin" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="new-password" placeholder="Choose 4–12 digits" required></label>
+      <label class="field" id="admin-pin-confirm-field"><span>Confirm admin PIN</span><input type="password" id="admin-pin-confirm" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="new-password" placeholder="Repeat your PIN"></label>
+      <p class="form-error" id="admin-error" role="alert" hidden></p>
+      <button class="button button-primary button-full" type="submit"><span id="admin-submit-label">Create workspace</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <p class="modal-footnote" id="admin-modal-footnote">Use a PIN you can remember. It cannot be recovered if forgotten.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="loan-modal" aria-labelledby="loan-modal-title"><form id="loan-form"><button type="button" class="modal-close" data-close="loan-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><p class="eyebrow">BORROWED MONEY</p><h2 id="loan-modal-title">Add borrowed money</h2><p class="modal-description">Record who borrowed money and when it should be paid back.</p><input type="hidden" id="loan-id"><div class="form-grid"><label class="field field-full"><span>Person</span><select id="loan-member" required></select></label><label class="field"><span>Amount</span><div class="amount-input"><span id="loan-currency-symbol">₹</span><input type="number" id="loan-amount" min="0.01" step="0.01" placeholder="0.00" required></div></label><label class="field"><span>Borrowed date</span><input type="date" id="loan-date" required></label><label class="field"><span>Payback due date</span><input type="date" id="loan-due" required></label><label class="field field-full"><span>Note <small>Optional</small></span><input type="text" id="loan-note" maxlength="120" placeholder="e.g. Rent deposit, travel, emergency"></label></div><p class="form-error" id="loan-error" role="alert" hidden></p><div class="modal-actions"><button type="button" class="button button-danger-ghost" id="delete-loan" hidden><svg class="icon"><use href="#i-trash"/></svg>Delete</button><span class="modal-action-spacer"></span><button type="button" class="button button-secondary" data-close="loan-modal">Cancel</button><button type="submit" class="button button-primary" id="save-loan">Save record</button></div></form></dialog>
+
+  <dialog class="modal modal-wide" id="expense-modal" aria-labelledby="expense-modal-title"><form id="expense-form"><button type="button" class="modal-close" data-close="expense-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><p class="eyebrow">EXPENSE TRACKER</p><h2 id="expense-modal-title">Add an expense</h2><p class="modal-description">A simple record of where your money went.</p><input type="hidden" id="expense-id"><div class="form-grid"><label class="field field-full"><span>Expense name</span><input type="text" id="expense-title" maxlength="80" placeholder="e.g. Weekly groceries" required></label><label class="field"><span>Amount</span><div class="amount-input"><span id="expense-currency-symbol">₹</span><input type="number" id="expense-amount" min="0.01" step="0.01" placeholder="0.00" required></div></label><label class="field"><span>Date</span><input type="date" id="expense-date" required></label><label class="field field-full"><span>Category</span><select id="expense-category" required><option>Groceries</option><option>Food & dining</option><option>Transport</option><option>Bills & utilities</option><option>Shopping</option><option>Health</option><option>Entertainment</option><option>Other</option></select></label><label class="field field-full"><span>Note <small>Optional</small></span><input type="text" id="expense-note" maxlength="120" placeholder="Add a little context"></label></div><p class="form-error" id="expense-error" role="alert" hidden></p><div class="modal-actions"><button type="button" class="button button-danger-ghost" id="delete-expense" hidden><svg class="icon"><use href="#i-trash"/></svg>Delete</button><span class="modal-action-spacer"></span><button type="button" class="button button-secondary" data-close="expense-modal">Cancel</button><button type="submit" class="button button-primary" id="save-expense">Save expense</button></div></form></dialog>
+
+  <dialog class="modal" id="member-modal" aria-labelledby="member-modal-title"><form id="member-form"><button type="button" class="modal-close" data-close="member-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><p class="eyebrow">PEOPLE</p><h2 id="member-modal-title">Add a member</h2><p class="modal-description">Add contact details to make payback reminders easy to share.</p><input type="hidden" id="member-id"><label class="field"><span>Full name</span><input type="text" id="member-name" maxlength="60" autocomplete="name" placeholder="e.g. Aditi Sharma" required></label><label class="field"><span>Phone number <small>Optional</small></span><input type="tel" id="member-phone" maxlength="24" autocomplete="tel" placeholder="e.g. +91 98765 43210"></label><label class="field"><span>Email <small>Optional</small></span><input type="email" id="member-email" maxlength="100" autocomplete="email" placeholder="name@example.com"></label><p class="form-hint">WhatsApp opens with a pre-filled message. Nothing is sent automatically.</p><p class="form-error" id="member-error" role="alert" hidden></p><div class="modal-actions"><button type="button" class="button button-danger-ghost" id="delete-member" hidden><svg class="icon"><use href="#i-trash"/></svg>Delete</button><span class="modal-action-spacer"></span><button type="button" class="button button-secondary" data-close="member-modal">Cancel</button><button type="submit" class="button button-primary">Save member</button></div></form></dialog>
+
+  <dialog class="modal" id="settings-modal" aria-labelledby="settings-title"><form id="settings-form"><button type="button" class="modal-close" data-close="settings-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button><p class="eyebrow">ADMIN SETTINGS</p><h2 id="settings-title">Make it yours.</h2><p class="modal-description">Workspace preferences are saved on this device.</p><label class="field"><span>Display currency</span><select id="settings-currency"><option value="INR">INR — Indian rupee (₹)</option><option value="USD">USD — US dollar ($)</option><option value="EUR">EUR — Euro (€)</option><option value="GBP">GBP — British pound (£)</option></select></label><div class="settings-divider"></div><label class="field"><span>New admin PIN <small>Leave blank to keep current PIN</small></span><input type="password" id="settings-pin" inputmode="numeric" pattern="[0-9]{4,12}" minlength="4" maxlength="12" autocomplete="new-password" placeholder="4–12 digits"></label><label class="field"><span>Confirm new PIN</span><input type="password" id="settings-pin-confirm" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Repeat new PIN"></label><p class="form-error" id="settings-error" role="alert" hidden></p><button type="submit" class="button button-primary button-full">Save settings</button><div class="settings-links"><button type="button" id="admin-logout"><svg class="icon"><use href="#i-logout"/></svg>Lock admin &amp; log out</button></div></form></dialog>
+
+  <dialog class="modal confirm-modal" id="confirm-modal" aria-labelledby="confirm-title"><div><span class="modal-symbol warning"><svg class="icon"><use href="#i-info"/></svg></span><h2 id="confirm-title">Are you sure?</h2><p class="modal-description" id="confirm-copy"></p><div class="modal-actions"><button class="button button-secondary" data-close="confirm-modal">Cancel</button><button class="button button-danger" id="confirm-action">Confirm</button></div></div></dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
